@@ -2,6 +2,7 @@
 // Owner   : Om Prakash Barik
 // Version : 1.0
 // Module  : Controller
+// Modified: 2026-12-26, see CHANGES.md
 //========================================================
 
 
@@ -36,6 +37,14 @@ assign funct3       = Inst[14:12];
 
 always_comb
 begin
+    //defaults: an unknown opcode behaves as a NOP and no latch is inferred
+    reg_wr  = 1'b0;
+    sel_A   = 1'b1;
+    sel_B   = 1'b1;
+    wb_sel  = 2'b01;
+    Btype   = 1'b0;
+    ImmSrcD = 3'b000;
+    alu_op  = ADD;
     
     case(instr_opcode)
 
@@ -53,6 +62,7 @@ begin
                     case (funct7) 
                         7'b0000000 : alu_op = ADD; 
                         7'b0100000 : alu_op = SUB; 
+                        default: alu_op = ADD;
                     endcase
                     end
                 3'b001: alu_op = SLL;
@@ -63,6 +73,7 @@ begin
                     case (funct7)
                         7'b0000000 : alu_op = SRL;
                         7'b0100000 : alu_op = SRA; 
+                        default: alu_op = ADD;
                     endcase          
                     end
                 3'b110: alu_op = OR;
@@ -87,6 +98,7 @@ begin
                     case (funct7)
                         7'b0000000: alu_op = SRL;
                         7'b0100000: alu_op = SRA; 
+                        default: alu_op = ADD;
                     endcase
                     end
             3'b110: alu_op = OR;

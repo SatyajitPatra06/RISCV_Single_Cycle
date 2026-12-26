@@ -2,6 +2,7 @@
 // Owner   : Om Prakash Barik
 // Version : 1.0
 // Module  : Register_file
+// Modified: 2026-12-26, see CHANGES.md
 //========================================================
 
 
@@ -11,7 +12,7 @@ module Register_file (
      input logic  [31:0] wdata,
      output logic [31:0] rdata1,rdata2
 );
-    logic [31:0] register_file[30:0];
+    logic [31:0] register_file[31:1];
 
 //Asynchronous Read 
     always_comb begin
@@ -21,12 +22,12 @@ module Register_file (
 
 //Synchronous Write
   integer i;
-  always_ff @(negedge clk) begin
+  always_ff @(posedge clk) begin   //a mid-cycle write would corrupt JALR when rd == rs1
     if (reg_wr && (|waddr)) begin
         register_file[waddr] <= wdata;
     end
     else if (rst) begin
-      for(i = 1; i <= 32; i = i + 1)
+      for(i = 1; i < 32; i = i + 1)
         register_file[i] <= 32'd0;
     end 
   end

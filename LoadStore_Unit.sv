@@ -2,6 +2,7 @@
 // Owner   : Om Prakash Barik
 // Version : 1.0
 // Module  : LoadStore_Unit
+// Modified: 2026-12-26, see CHANGES.md
 //========================================================
 
 
@@ -26,6 +27,7 @@ assign addr                 = ALUResult;
 
 always_comb begin
     wr = 1;
+    cs = 1;   //no memory access by default, avoids an inferred latch
 	case (instr_opcode)
 	7'b0000011: begin 
 		wr = 1;
@@ -35,6 +37,7 @@ always_comb begin
 		wr = 0; 
 	    cs = 0;  //store
 	end
+	default: begin end
 	endcase
 end
 
@@ -60,8 +63,10 @@ logic [31:0] rdata_word;
                             1'b1 : rdata_hword = data_rd [31:16];
                         endcase
                     Word: rdata_word = data_rd; 
+                    default: begin end
                 endcase
             end
+            default: begin end
         endcase
         
     end
@@ -92,15 +97,15 @@ always_comb begin
                         end
                     end 
                     2'b01: begin
-                        data_wr [15:8] = rdata2[15:8];
+                        data_wr [15:8] = rdata2[7:0];
                         mask           = 4'b0010;
                     end
                     2'b10: begin
-                        data_wr[23:16] = rdata2 [23:16];
+                        data_wr[23:16] = rdata2 [7:0];
                         mask           = 4'b0100;
                     end
                     2'b11:begin
-                        data_wr[31:24] = rdata2[31:24];
+                        data_wr[31:24] = rdata2[7:0];
                         mask           = 4'b1000;
                     end
                     default: begin
@@ -112,7 +117,7 @@ always_comb begin
                         1'b0 : begin data_wr [15:0]  = rdata2[15:0];
                         mask                         = 4'b0011;
 						end
-                        1'b1 : begin data_wr [31:16] = rdata2 [31:16];
+                        1'b1 : begin data_wr [31:16] = rdata2 [15:0];
                         mask                         = 4'b1100;
 						end
                     endcase
@@ -121,8 +126,10 @@ always_comb begin
 					data_wr = rdata2;
 					mask 	= 4'b1111;
 				end 		
+                default: begin end
             endcase
        end 
+       default: begin end
     endcase
 end
 endmodule

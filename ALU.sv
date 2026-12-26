@@ -2,6 +2,7 @@
 // Owner   : Om Prakash Barik
 // Version : 1.0
 // Module  : ALU
+// Modified: 2026-12-26, see CHANGES.md
 //========================================================
 
 
@@ -27,9 +28,9 @@ module ALU (
 
     5'b00101: ALUResult = SrcA ^ SrcB;                              //LOgical xor
 
-    5'b00110: ALUResult = SrcA >> SrcB;                             //Shift Right Logical
+    5'b00110: ALUResult = SrcA >> SrcB[4:0];                            //Shift Right Logical
 
-    5'b00111: ALUResult = SrcA >>> SrcB[4:0];                       //Shift Right Arithmetic
+    5'b00111: ALUResult = $signed(SrcA) >>> SrcB[4:0];                       //Shift Right Arithmetic
 
     5'b01000: ALUResult = SrcA | SrcB;                              //Logical Or
 

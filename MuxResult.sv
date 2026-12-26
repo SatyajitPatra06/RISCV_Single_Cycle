@@ -2,6 +2,7 @@
 // Owner   : Om Prakash Barik
 // Version : 1.0
 // Module  : MuxResult
+// Modified: 2026-12-26, see CHANGES.md
 //========================================================
 
 
@@ -16,6 +17,7 @@ always_comb begin
        2'b00 : wdata = PCF;
        2'b01 : wdata = ALUResult;
        2'b10 : wdata = rdata;
+       default : wdata = ALUResult;
     endcase
     end
 endmodule
