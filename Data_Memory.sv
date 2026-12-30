@@ -1,11 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : Data_Memory
-// Modified: 2026-12-26, see CHANGES.md
-//========================================================
-
-
 module Data_Memory #(
     parameter DEPTH = 4096    //words
 )( 
