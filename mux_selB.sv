@@ -1,9 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : mux_selB
-//========================================================
-
 
 module mux_selB (
     input logic         sel_B, //from controller
