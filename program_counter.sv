@@ -1,10 +1,4 @@
 
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : program_counter
-//========================================================
-
 
 module program_counter (
 	input  logic clk,rst,
