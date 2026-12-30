@@ -1,11 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : Register_file
-// Modified: 2026-12-26, see CHANGES.md
-//========================================================
-
-
 module Register_file (
      input logic         clk,rst,reg_wr,
      input logic  [4:0]  raddr1,raddr2,waddr,
