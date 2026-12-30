@@ -1,9 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : Immediate_Gen
-//========================================================
-
 
 module immediate_gen (
   input  logic [31:0] Inst,
