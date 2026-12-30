@@ -1,10 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : mux_selA
-//========================================================
-
-
 module mux_selA (
     input logic         sel_A, //from controller
     input logic  [31:0] rdata1,Addr,
