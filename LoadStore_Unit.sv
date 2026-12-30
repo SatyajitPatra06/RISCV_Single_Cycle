@@ -1,11 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : LoadStore_Unit
-// Modified: 2026-12-26, see CHANGES.md
-//========================================================
-
-
 module LoadStore_Unit (
     input  logic [2:0]  funct3,
     input  logic [6:0]  instr_opcode,          
