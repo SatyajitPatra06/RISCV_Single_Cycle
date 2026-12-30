@@ -1,9 +1,4 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : TopLevel_tb
-// Modified: 2026-12-26, see CHANGES.md
-//========================================================
+
 // Self-checking testbench.
 //   default            runs instruction.txt (GCD of 19 and 69) and checks x10 = 1
 //   +image=<file.hex>  loads a program into both memories and waits for a store
