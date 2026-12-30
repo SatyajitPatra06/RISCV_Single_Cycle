@@ -1,9 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : Instruction_Fetch
-//========================================================
-
 
 module Instruction_Fetch (
     input logic [31:0] Inst,
