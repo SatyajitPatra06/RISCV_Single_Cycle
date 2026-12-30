@@ -1,9 +1,4 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : Controller
-// Modified: 2026-12-26, see CHANGES.md
-//========================================================
+
 
 
 module controller (
