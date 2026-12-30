@@ -1,10 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : BranchCond
-//========================================================
-
-
 module BranchCond(
 		input logic [2:0] funct3,
 		input logic [6:0] instr_opcode,
