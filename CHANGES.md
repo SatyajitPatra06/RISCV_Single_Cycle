@@ -1,11 +1,4 @@
-# Changes
 
-## 2026-12-26
-
-The original `Owner` headers are kept in every file. Files changed here carry a
-`Modified` line, as section 5(a) of the GPL-3.0 licence asks.
-
-The changes were checked by simulation.
 
 ### Bugs fixed
 
