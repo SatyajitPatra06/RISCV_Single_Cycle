@@ -1,11 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : MuxResult
-// Modified: 2026-12-26, see CHANGES.md
-//========================================================
-
-
 module MuxResult (
     input logic  [1:0]  wb_sel, //From controller
     input logic  [31:0] ALUResult,rdata,PCF,
