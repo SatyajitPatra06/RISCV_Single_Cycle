@@ -1,10 +1,3 @@
-//========================================================
-// Owner   : Om Prakash Barik
-// Version : 1.0
-// Module  : TopLevel
-//========================================================
-
-
 module TopLevel (input logic clk,rst);
 
     logic        PCsrc,reg_wr,sel_A,sel_B,cs,wr,br_taken;
